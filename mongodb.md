@@ -7,8 +7,19 @@ This document shows how to use the **data-transport** to read/write aginst mongo
 In this case we are assuming a development database with no access control
 """
 import transport
-_args = {"db":"foo","context":"read"}
+_args = {"db":"customers","context":"read","doc":"logs"}
 reader = transport.factory.instance(**_args)
+#
+#reading logs into a data-frame
+_df = reader.read()
+_df.head()
+#
+# reading from an aggregate command, will just return basic counts
+#
+pipeline = [{"$group":{"_id":null,"counts":{"$sum":1}}},{"$project":{"_id":0,"label":"row counts","counts":1}}]
+cmd = {"aggregate":"customers","cursor":{},"allowDiskUse":True,"pipeline":pipeline}
+count_df = reader.read(mongo=cmd)
+print (count_df)
 ```
 
 ### Mongodb Writes ###
