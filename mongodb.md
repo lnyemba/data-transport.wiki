@@ -1,4 +1,5 @@
-This document shows how to use the **data-transport** to read/write aginst mongodb
+This document shows how to use data-transport to read/write data from and to an mongodb database.
+
 
 ### Mongodb Reads ###
 
