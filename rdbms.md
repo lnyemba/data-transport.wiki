@@ -23,8 +23,11 @@ print (_df.head())
 
 ```
 import transport
+import pandas as pd
+
+pd = pd.DataFrame({"name":["steve","nico","elon"],"age":[40,30,5]})
 writer = transport.factory.instance(provider='bigquery',dataset='out_dataset',private_key='/home/me/my-service-key.json')
-writer.write(_df)
+writer.write(_df,table='friends')
 ```
 ### PostgreSQL
 ```
