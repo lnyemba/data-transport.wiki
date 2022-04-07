@@ -1,8 +1,12 @@
-This document shows how to use data-transport to read/write data from and to a traditional RDBMS. PostgreSQL; SQLite; MySQL; Netezza
+This document shows how to use data-transport to read/write data from and to a traditional RDBMS. The supported databases are PostgreSQL; SQLite; MySQL; Netezza ...
+
+Read/Write functions respectively leverage pandas and sqlalchemy
 
 ### Bigquery
 
 To handle a **dataset** and a **private_key** parameters must be supplied even if the execution of the query doesn't involve the dataset in question.
+
+**Bigquery Read Functionality** :
 
 ```
 import transport
@@ -13,6 +17,14 @@ print (_df.head())
 # or 
 _df = reader.read(sql='SELECT * FROM covid19_italy.data_by_province limit 100')
 print (_df.head())
+```
+
+**Bigquery Write Functionality** :
+
+```
+import transport
+writer = transport.factory.instance(provider='bigquery',dataset='out_dataset',private_key='/home/me/my-service-key.json')
+writer.write(_df)
 ```
 ### PostgreSQL
 ```
