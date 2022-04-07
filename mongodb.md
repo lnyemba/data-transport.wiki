@@ -1,4 +1,9 @@
-This document shows how to use data-transport to read/write data from and to an mongodb database.
+This document shows how to use data-transport to read/write data from and to an mongodb database. In the context of either **read** or **write** optional parameters (depending on your settings):
+
+> - host  (by default set to localhost)
+> - port  (by default set to 27017)
+> - username  (by default empty)
+> - password  (by default empty)
 
 
 ### Mongodb Reads ###
