@@ -17,9 +17,12 @@ print (_df.head())
 # or 
 _df = reader.read(sql='SELECT * FROM covid19_italy.data_by_province limit 100')
 print (_df.head())
+reader.close()
 ```
 
 **Bigquery Write Functionality** :
+
+Write functions can be done against a pandas data-frame or a list of objects that can be used  in lieu of pandas
 
 ```
 import transport
@@ -28,6 +31,7 @@ import pandas as pd
 pd = pd.DataFrame({"name":["steve","nico","elon"],"age":[40,30,5]})
 writer = transport.factory.instance(provider='bigquery',dataset='out_dataset',private_key='/home/me/my-service-key.json')
 writer.write(_df,table='friends')
+writer.close()
 ```
 ### PostgreSQL
 ```
