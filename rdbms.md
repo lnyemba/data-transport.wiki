@@ -38,7 +38,9 @@ writer.close()
 import transport
 #
 # reading the table of logs
-reader = transport.factory.instance(provider="postgresql",database="mydb", table="logs","username"="steve")
+reader = transport.factory.instance(provider="postgresql",database="mydb", table="logs","username"="steve","password="foo")
 _df = reader.read(limit=10) #-- Will only read 10 rows, it is optional
 ```
-If we are interested in limiting the records being read
+If we are interested in limiting the records being read always provide a limit to the read
+
+
