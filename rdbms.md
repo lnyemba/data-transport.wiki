@@ -70,7 +70,7 @@ In the advent of a database with security enabled, you can/should provide userna
 import transport
 import pandas as pd
 
-_dfdf = pd.DataFrame({"name":["steve","nico","elon"],"age":[40,30,5]})
+_df = pd.DataFrame({"name":["steve","nico","elon"],"age":[40,30,5]})
 writer = transport.factory.instance(provider='provider',context='write', database='mydb',table='distro', auth_file='/home/steve/transport/pg.json')
 writer.write(_df)
 ```
